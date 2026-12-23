@@ -122,8 +122,8 @@ export function buildMuseum3dHtml(hotspots: ModelHotspot[]): string {
       scene.background = new THREE.Color(0x0b1214);
 
       var camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.05, 100);
-      var defaultCamPos = new THREE.Vector3(0, 1.05, 3.25);
-      var defaultTarget = new THREE.Vector3(0, -0.08, 0);
+      var defaultCamPos = new THREE.Vector3(0, 1.25, 4.15);
+      var defaultTarget = new THREE.Vector3(0, -0.22, 0);
       camera.position.copy(defaultCamPos);
 
       var renderer;
@@ -153,8 +153,8 @@ export function buildMuseum3dHtml(hotspots: ModelHotspot[]): string {
       controls.enableDamping = true;
       controls.dampingFactor = 0.08;
       controls.enablePan = false;
-      controls.minDistance = 1.25;
-      controls.maxDistance = 5.8;
+      controls.minDistance = 1.05;
+      controls.maxDistance = 12.0;
       controls.autoRotate = false;
       controls.autoRotateSpeed = 1.6;
       controls.target.copy(defaultTarget);
@@ -176,7 +176,7 @@ export function buildMuseum3dHtml(hotspots: ModelHotspot[]): string {
       scene.add(rimLight);
 
       // Subtle museum display ring beneath model
-      var ringGeo = new THREE.RingGeometry(1.06, 1.09, 64);
+      var ringGeo = new THREE.RingGeometry(0.88, 0.91, 64);
       var ringMat = new THREE.MeshBasicMaterial({
         color: 0xdda853,
         side: THREE.DoubleSide,
@@ -347,7 +347,7 @@ export function buildMuseum3dHtml(hotspots: ModelHotspot[]): string {
             box.getCenter(center);
 
             var maxDim = Math.max(size.x, size.y, size.z) || 1;
-            var scale = 1.92 / maxDim;
+            var scale = 1.55 / maxDim;
             model.scale.setScalar(scale);
 
             box.setFromObject(model);

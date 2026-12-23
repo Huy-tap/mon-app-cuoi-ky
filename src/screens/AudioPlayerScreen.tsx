@@ -194,10 +194,25 @@ export function AudioPlayerScreen({
         ]}
         showsVerticalScrollIndicator={false}
       >
-        {/* Square Exhibit Artwork */}
+        {/* Square Exhibit Artwork (uncropped museum frame) */}
         <View style={styles.artworkWrap}>
           {imgSrc && (
-            <Image source={imgSrc} style={styles.artworkImg} resizeMode="cover" />
+            <>
+              <Image
+                source={imgSrc}
+                style={styles.artworkBackdrop}
+                resizeMode="cover"
+                blurRadius={20}
+              />
+              <View style={styles.artworkScrim} />
+              <View style={styles.artworkPad}>
+                <Image
+                  source={imgSrc}
+                  style={styles.artworkImg}
+                  resizeMode="contain"
+                />
+              </View>
+            </>
           )}
         </View>
 
@@ -449,10 +464,34 @@ const styles = StyleSheet.create({
     aspectRatio: 1.05,
     borderRadius: RADII.xl,
     overflow: 'hidden',
-    backgroundColor: '#12181A',
+    backgroundColor: '#0E1416',
     borderWidth: 1,
     borderColor: COLORS.borderSubtle,
     marginBottom: 18,
+    position: 'relative',
+  },
+  artworkBackdrop: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    opacity: 0.4,
+    transform: [{ scale: 1.12 }],
+  },
+  artworkScrim: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    backgroundColor: 'rgba(11, 15, 16, 0.45)',
+  },
+  artworkPad: {
+    flex: 1,
+    padding: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   artworkImg: {
     width: '100%',

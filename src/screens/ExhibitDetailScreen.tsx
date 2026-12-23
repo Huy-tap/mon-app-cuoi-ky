@@ -268,14 +268,29 @@ export function ExhibitDetailScreen({
           </View>
         )}
 
-        {/* Hero Exhibit Photograph + Floating "Khám phá 3D" pill (Màn 36) */}
+        {/* Hero Exhibit Photograph (uncropped museum frame with soft ambient backdrop) */}
         <View style={styles.heroWrap}>
           {imgSrc && (
-            <Image source={imgSrc} style={styles.heroImg} resizeMode="cover" />
+            <>
+              <Image
+                source={imgSrc}
+                style={styles.heroBackdrop}
+                resizeMode="cover"
+                blurRadius={22}
+              />
+              <View style={styles.heroBackdropScrim} />
+              <View style={styles.heroContainPad}>
+                <Image
+                  source={imgSrc}
+                  style={styles.heroImg}
+                  resizeMode="contain"
+                />
+              </View>
+            </>
           )}
           <LinearGradient
-            colors={['transparent', 'rgba(11, 15, 16, 0.45)', COLORS.bgPrimary]}
-            locations={[0.5, 0.82, 1]}
+            colors={['transparent', 'rgba(11, 15, 16, 0.35)', COLORS.bgPrimary]}
+            locations={[0.62, 0.88, 1]}
             style={styles.heroFade}
           />
           <Pressable
@@ -661,9 +676,35 @@ const styles = StyleSheet.create({
   },
   heroWrap: {
     width: '100%',
-    height: 290,
+    height: 300,
     position: 'relative',
-    backgroundColor: '#12181A',
+    backgroundColor: '#0E1416',
+    overflow: 'hidden',
+  },
+  heroBackdrop: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    opacity: 0.45,
+    transform: [{ scale: 1.12 }],
+  },
+  heroBackdropScrim: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    backgroundColor: 'rgba(11, 15, 16, 0.48)',
+  },
+  heroContainPad: {
+    flex: 1,
+    paddingHorizontal: 22,
+    paddingTop: 14,
+    paddingBottom: 26,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   heroImg: {
     width: '100%',
