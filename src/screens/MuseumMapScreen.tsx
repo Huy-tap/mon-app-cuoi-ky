@@ -445,7 +445,13 @@ export function MuseumMapScreen({
                 <G
                   key={ex.code}
                   transform={`translate(${pt.x}, ${pt.y}) scale(${isSelected ? 1.18 : 0.96})`}
-                  onPress={() => setSelectedRoomIdx(idx)}
+                  onPress={() => {
+                    if (isSelected) {
+                      onOpenExhibit(ex.code);
+                    } else {
+                      setSelectedRoomIdx(idx);
+                    }
+                  }}
                 >
                   {isSelected && (
                     <Circle
@@ -638,8 +644,14 @@ export function MuseumMapScreen({
 
         {mapMode === 'roomMap' && (
           <View>
-            <Text style={styles.roomSheetTitle}>Hiện vật trong phòng</Text>
-            <Text style={styles.roomSheetSub}>{roomExhibits.length} hiện vật</Text>
+            <View style={styles.roomSheetHeaderRow}>
+              <View>
+                <Text style={styles.roomSheetTitle}>Hiện vật trong phòng</Text>
+                <Text style={styles.roomSheetSub}>
+                  {roomExhibits.length} hiện vật • Chạm để định vị hoặc xem chi tiết
+                </Text>
+              </View>
+            </View>
 
             <ScrollView
               style={styles.roomListScroll}
@@ -650,10 +662,17 @@ export function MuseumMapScreen({
                 return (
                   <Pressable
                     key={ex.code}
-                    onPress={() => setSelectedRoomIdx(idx)}
-                    style={[
+                    onPress={() => {
+                      if (isSelected) {
+                        onOpenExhibit(ex.code);
+                      } else {
+                        setSelectedRoomIdx(idx);
+                      }
+                    }}
+                    style={({ pressed }) => [
                       styles.roomExhibitRow,
                       isSelected && styles.roomExhibitRowActive,
+                      pressed && { opacity: 0.82 },
                     ]}
                   >
                     <View
@@ -675,12 +694,61 @@ export function MuseumMapScreen({
                     <Text style={styles.roomExhibitTitle} numberOfLines={1}>
                       {ex.title}
                     </Text>
-                    {isSelected && (
-                      <MaterialCommunityIcons
-                        name="qrcode-scan"
-                        size={20}
-                        color={COLORS.textPrimary}
-                      />
+
+                    {isSelected ? (
+                      <View style={styles.roomRowActions}>
+                        <Pressable
+                          onPress={(e) => {
+                            e.stopPropagation();
+                            onOpenScanner();
+                          }}
+                          hitSlop={8}
+                          style={({ pressed }) => [
+                            styles.roomIconBtn,
+                            pressed && { opacity: 0.65 },
+                          ]}
+                          accessibilityLabel="Quét mã QR hiện vật"
+                        >
+                          <MaterialCommunityIcons
+                            name="qrcode-scan"
+                            size={19}
+                            color={COLORS.textPrimary}
+                          />
+                        </Pressable>
+                        <Pressable
+                          onPress={(e) => {
+                            e.stopPropagation();
+                            onOpenExhibit(ex.code);
+                          }}
+                          hitSlop={8}
+                          style={({ pressed }) => [
+                            styles.roomViewBtn,
+                            pressed && { opacity: 0.7 },
+                          ]}
+                        >
+                          <Text style={styles.roomViewBtnText}>Xem</Text>
+                          <Feather
+                            name="chevron-right"
+                            size={15}
+                            color={COLORS.goldPrimary}
+                          />
+                        </Pressable>
+                      </View>
+                    ) : (
+                      <Pressable
+                        onPress={(e) => {
+                          e.stopPropagation();
+                          onOpenExhibit(ex.code);
+                        }}
+                        hitSlop={10}
+                        style={{ paddingLeft: 6 }}
+                      >
+                        <Feather
+                          name="chevron-right"
+                          size={18}
+                          color={COLORS.textMuted}
+                        />
+                      </Pressable>
                     )}
                   </Pressable>
                 );
@@ -1027,5 +1095,35 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: COLORS.textPrimary,
     flexShrink: 1,
+  },
+  roomSheetHeaderRow: {
+    marginBottom: 2,
+  },
+  roomRowActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  roomIconBtn: {
+    width: 32,
+    height: 32,
+    borderRadius: 8,
+    backgroundColor: 'rgba(11, 15, 16, 0.35)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  roomViewBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 2,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+    borderRadius: 8,
+    backgroundColor: 'rgba(221, 168, 83, 0.16)',
+  },
+  roomViewBtnText: {
+    fontFamily: FONTS.sansSemiBold,
+    fontSize: 12.5,
+    color: COLORS.goldPrimary,
   },
 });
