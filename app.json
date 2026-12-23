@@ -1,17 +1,26 @@
 {
   "expo": {
-    "name": "dau-viet-museum",
+    "name": "Dấu Việt",
     "slug": "dau-viet-museum",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0F10",
     "ios": {
       "supportsTablet": true
     },
     "android": {
+      "package": "com.dauviet.museum",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ],
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0B0F10",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -20,6 +29,24 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-asset",
+      "expo-font",
+      "expo-audio",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Dấu Việt cần quyền Camera để quét mã QR hiện vật tại bảo tàng."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "5ca4c560-5e32-47c7-becb-2a160f9d3337"
+      }
+    },
+    "owner": "huyphankkss"
   }
 }

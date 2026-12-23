@@ -1,0 +1,38 @@
+export { getDatabase, initAndSeedDatabase } from './database';
+export { SQLITE_SCHEMA_DDL } from './schema';
+export {
+  getMuseumStats,
+  getFeaturedTour,
+  getAllTours,
+  getTourStopsWithExhibits,
+  getFeaturedExhibits,
+  getRoomsSummary,
+  getExhibitsByRoom,
+  getThemesSummary,
+  getActiveTourId,
+  setActiveTourId,
+  getAllExhibitsWithState,
+  getExhibitByCode,
+  toggleExhibitBookmark,
+  toggleExhibitVisited,
+  isExhibitInTour,
+  parseExhibitQrOrCode,
+  computeTourProgress,
+  formatDurationMMSS,
+  ROOM_METADATA,
+  type MuseumStats,
+  type TourWithMeta,
+  type TourStopExhibit,
+  type ExhibitWithState,
+  type TourProgress,
+  type RoomSummary,
+  type ThemeSummary,
+} from './queries';
+export {
+  loadAppSettings,
+  saveAppSettings,
+  DEFAULT_APP_SETTINGS,
+  type AppSettings,
+  type FontSizeOption,
+  type AudioSpeedOption,
+} from './preferences';

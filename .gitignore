@@ -39,3 +39,6 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Keep compressed APK zip (<100MB) in Git; ignore raw uncompressed .apk (>100MB)
+release/*.apk
